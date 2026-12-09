@@ -118,7 +118,10 @@ _label ctrlAddEventHandler ["KeyDown", {["key", _this] call BRF_fnc_input}];
     [IDC_BRF_P_PLAN, "plan"],
     [IDC_BRF_P_CLOSE, "close"],
     [IDC_BRF_P_TAKEOVER, "takeover"],
-    [IDC_BRF_P_WATCH, "watch"]
+    [IDC_BRF_P_WATCH, "watch"],
+    [IDC_BRF_P_LIB_SAVE, "libSave"],
+    [IDC_BRF_P_LIB_LOAD, "libLoad"],
+    [IDC_BRF_P_LIB_DELETE, "libDelete"]
 ];
 
 // ---- BGM 下拉框：列出音乐播放器的收藏曲目（没加载播放器时禁用） ----
@@ -206,6 +209,25 @@ _accessList ctrlAddEventHandler ["LBSelChanged", {
     ctrlSetFocus ((ctrlParent _ctrl) displayCtrl IDC_BRF_MAP);
 }];
 
+// ---- 预案库：点一行把名字填进输入框，双击载入；输入框里回车保存（见 BRF_fnc_input） ----
+// 先隐藏：BRF_fnc_presenterUpdate 在面板从隐藏变成显示时才刷新列表（关界面时还在编排模式的话，重新打开也要刷新）
+{
+    (_display displayCtrl _x) ctrlShow false;
+} forEach [IDC_BRF_P_LIB_TITLE, IDC_BRF_P_LIB_LIST, IDC_BRF_P_LIB_NAME, IDC_BRF_P_LIB_SAVE, IDC_BRF_P_LIB_LOAD, IDC_BRF_P_LIB_DELETE];
+private _libList = _display displayCtrl IDC_BRF_P_LIB_LIST;
+_libList ctrlAddEventHandler ["LBSelChanged", {
+    params ["_ctrl", "_row"];
+    if (uiNamespace getVariable ["BRF_suppressLibSel", false]) exitWith {};
+    ["select", _row] call BRF_fnc_planLibrary;
+    ctrlSetFocus ((ctrlParent _ctrl) displayCtrl IDC_BRF_MAP);
+}];
+_libList ctrlAddEventHandler ["LBDblClick", {
+    params ["_ctrl"];
+    ["libLoad"] call BRF_fnc_presenterAction;
+    ctrlSetFocus ((ctrlParent _ctrl) displayCtrl IDC_BRF_MAP);
+}];
+(_display displayCtrl IDC_BRF_P_LIB_NAME) ctrlAddEventHandler ["KeyDown", {["key", _this] call BRF_fnc_input}];
+
 // ---- 指挥官标注：只留画图工具、橡皮、颜色、箭头、撤销、关闭 ----
 if (BRF_role == "commander") then {
     {
@@ -220,6 +242,15 @@ if (BRF_role == "commander") then {
     // 进来是为了画，先停在当前位置；Space 可以重新跟随主持人
     BRF_follow = false;
     [localize "STR_BRF_MsgCommanderOn", [0.55, 1, 0.9, 1]] call BRF_fnc_presenterMessage;
+} else {
+    // 预案还是空的、但有可以载入的：提示按 P 打开预案库
+    if (BRF_plan findIf {(_x select 0) isNotEqualTo []} < 0) then {
+        private _missionPlans = count (["mission"] call BRF_fnc_planStore);
+        private _auto = profileNamespace getVariable ["BRF_planAuto", ""];
+        if (_missionPlans > 0 || {_auto isEqualType "" && {_auto != ""}}) then {
+            [format [localize "STR_BRF_MsgLibHint", _missionPlans], [1, 0.8, 0.45, 1]] call BRF_fnc_presenterMessage;
+        };
+    };
 };
 
 // 已有元素补齐（不播动画）

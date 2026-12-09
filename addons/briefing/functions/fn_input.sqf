@@ -292,6 +292,19 @@ switch (_event) do {
         };
         BRF_lastKey = _stamp;
 
+        // 正在预案库里输入名字：回车保存、Esc 回到地图，其他键都留给输入框
+        if (focusedCtrl _display == _display displayCtrl IDC_BRF_P_LIB_NAME) exitWith {
+            private _handled = true;
+            switch (_key) do {
+                case 0x1C;
+                case 0x9C: {["libSave"] call BRF_fnc_presenterAction};
+                case 0x01: {ctrlSetFocus _map};
+                default {_handled = false};
+            };
+            BRF_lastKeyResult = _handled;
+            _return = _handled;
+        };
+
         // 按住不放时 KeyDown 会自动重复：删除 / 清除 / 摧毁 / 预案这类键只响应第一下，
         // 否则按住 Del 会一步接一步把预案全删掉。还在按着（没收到 KeyUp）并且上一下在 0.6 秒内才算重复，
         // 万一漏了 KeyUp，隔一会儿再按也照常响应

@@ -52,8 +52,17 @@ if (ctrlShown _labelIcon) then {
     _labelIcon ctrlSetTextColor (BRF_palette select BRF_color);
 };
 
+// ---- 预案库（编排模式时占用右侧，权限面板这时先收起）----
+private _showLib = BRF_planEdit && {!_commander} && {!BRF_locked};
+if (_showLib && {!ctrlShown (_display displayCtrl IDC_BRF_P_LIB_LIST)}) then {
+    ["refresh"] call BRF_fnc_planLibrary;
+};
+{
+    (_display displayCtrl _x) ctrlShow _showLib;
+} forEach [IDC_BRF_P_LIB_TITLE, IDC_BRF_P_LIB_LIST, IDC_BRF_P_LIB_NAME, IDC_BRF_P_LIB_SAVE, IDC_BRF_P_LIB_LOAD, IDC_BRF_P_LIB_DELETE];
+
 // ---- 标注权限面板（只有主持界面有）----
-private _showAccess = BRF_accessOpen && {!_commander} && {!BRF_locked};
+private _showAccess = BRF_accessOpen && {!_commander} && {!BRF_locked} && {!_showLib};
 (_display displayCtrl IDC_BRF_P_ACCESS_LIST) ctrlShow _showAccess;
 (_display displayCtrl IDC_BRF_P_ACCESS_TITLE) ctrlShow _showAccess;
 (_display displayCtrl IDC_BRF_P_ACCESS) ctrlSetBackgroundColor ([[0.05, 0.16, 0.17, 0.9], [0.15, 0.55, 0.50, 1]] select _showAccess);

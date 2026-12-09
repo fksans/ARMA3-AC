@@ -2,7 +2,10 @@
 /*
  * 主持界面 onUnload：松开激光笔、丢掉没提交的笔画。简报不会因为关掉主持界面而结束，
  * 主持人可以回 Zeus 界面操作，再按 Ctrl+B 回来。
+ * 关掉主持界面时自动保存预案（忘了点保存也能在预案库的「自动保存」里找回）。
  */
+
+if (BRF_role == "zeus") then {["autosave"] call BRF_fnc_planStore};
 
 ["set", []] call BRF_fnc_pointer;
 BRF_drawing = false;

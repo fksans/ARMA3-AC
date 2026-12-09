@@ -12,7 +12,9 @@ class CfgPatches {
         // ZEN 是可选的：只在运行时检测（见 fn_init），不要写进这里
         requiredAddons[] = {
             "cba_main",
-            "A3_Ui_F"
+            "A3_Ui_F",
+            // Cfg3DEN / display3DEN 的菜单要在 Eden 的配置之后加载
+            "A3_3DEN"
         };
         version = QUOTE(MAJOR.MINOR.PATCH.BUILD);
         versionStr = QUOTE(MAJOR.MINOR.PATCH.BUILD);
@@ -24,3 +26,4 @@ class CfgPatches {
 #include "CfgIcons.hpp"
 #include "CfgShapes.hpp"
 #include "gui.hpp"
+#include "Cfg3DEN.hpp"

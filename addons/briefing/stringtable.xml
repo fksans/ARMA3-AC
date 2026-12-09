@@ -156,6 +156,56 @@
             <English>BRF_fnc_demo only works in single player / the editor</English>
             <Chinesesimp>BRF_fnc_demo 只能在单机 / 编辑器里用</Chinesesimp>
         </Key>
+        <Key ID="STR_BRF_EdenAttribute">
+            <Original>随任务带上的预案</Original>
+            <English>Plans in this mission</English>
+            <Chinesesimp>随任务带上的预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenAttributeTooltip">
+            <Original>点一行勾选 / 取消。勾选的预案存进任务文件，任何 Zeus 打开主持界面按 P 都能在预案库里载入。列表里的「我的存档」来自预览里在预案库保存的预案。</Original>
+            <English>Click a row to tick or untick it. Ticked plans are saved into the mission file, and any Zeus can load them from the plan library (press P in the briefing screen). &quot;My saves&quot; are the plans you saved from the plan library in a preview.</English>
+            <Chinesesimp>点一行勾选 / 取消。勾选的预案存进任务文件，任何 Zeus 打开主持界面按 P 都能在预案库里载入。列表里的「我的存档」来自预览里在预案库保存的预案。</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenAutoName">
+            <Original>任务预案</Original>
+            <English>Mission plan</English>
+            <Chinesesimp>任务预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenCategory">
+            <Original>预案</Original>
+            <English>Plans</English>
+            <Chinesesimp>预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenEmpty">
+            <Original>还没有存档：点「预览」，按 Ctrl+B 打开主持界面，按 P 编排并在右侧预案库保存</Original>
+            <English>No saved plans yet: hit Play to preview, press Ctrl+B to open the briefing screen, press P to plan, then save it in the plan library on the right</English>
+            <Chinesesimp>还没有存档：点「预览」，按 Ctrl+B 打开主持界面，按 P 编排并在右侧预案库保存</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenFromAuto">
+            <Original>自动保存：预览里最后编排的</Original>
+            <English>autosave from your last preview</English>
+            <Chinesesimp>自动保存：预览里最后编排的</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenFromMission">
+            <Original>任务里</Original>
+            <English>in mission</English>
+            <Chinesesimp>任务里</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenFromProfile">
+            <Original>我的存档</Original>
+            <English>my save</English>
+            <Chinesesimp>我的存档</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenMenu">
+            <Original>简报预案</Original>
+            <English>Briefing Plans</English>
+            <Chinesesimp>简报预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_EdenSection">
+            <Original>简报预案</Original>
+            <English>Briefing Plans</English>
+            <Chinesesimp>简报预案</Chinesesimp>
+        </Key>
         <Key ID="STR_BRF_HintArea">
             <Original>逐点单击，回车或双击闭合，Esc 取消</Original>
             <English>Click each corner, Enter or double-click to close, Esc to cancel</English>
@@ -506,6 +556,76 @@
             <English>Label (optional), Enter to confirm, Esc to cancel, Tab changes the icon</English>
             <Chinesesimp>标签（可留空），回车确认，Esc 取消，Tab 切换图标种类</Chinesesimp>
         </Key>
+        <Key ID="STR_BRF_LibAutoName">
+            <Original>自动保存</Original>
+            <English>Autosave</English>
+            <Chinesesimp>自动保存</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibDelete">
+            <Original>删除</Original>
+            <English>Delete</English>
+            <Chinesesimp>删除</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibDeleteTooltip">
+            <Original>删除选中的存档（任务自带的不能删）</Original>
+            <English>Delete the selected save (plans that come with the mission can't be deleted)</English>
+            <Chinesesimp>删除选中的存档（任务自带的不能删）</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibEmpty">
+            <Original>（还没有存档：编排好后在下面填名字点保存）</Original>
+            <English>(No saves yet: plan something, type a name below and click Save)</English>
+            <Chinesesimp>（还没有存档：编排好后在下面填名字点保存）</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibListTooltip">
+            <Original>点一行选中，双击载入</Original>
+            <English>Click to select, double-click to load</English>
+            <Chinesesimp>点一行选中，双击载入</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibLoad">
+            <Original>载入</Original>
+            <English>Load</English>
+            <Chinesesimp>载入</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibLoadTooltip">
+            <Original>载入选中的预案，替换当前预案</Original>
+            <English>Load the selected plan, replacing the current one</English>
+            <Chinesesimp>载入选中的预案，替换当前预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibNameTooltip">
+            <Original>存档名字，回车保存</Original>
+            <English>Save name, press Enter to save</English>
+            <Chinesesimp>存档名字，回车保存</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibPanel">
+            <Original>预案库</Original>
+            <English>Plan library</English>
+            <Chinesesimp>预案库</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibSave">
+            <Original>保存</Original>
+            <English>Save</English>
+            <Chinesesimp>保存</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibSaveTooltip">
+            <Original>把当前预案按上面的名字存进我的存档（存在本机，换任务也能用）</Original>
+            <English>Save the current plan under the name above (kept on this PC, usable in any mission)</English>
+            <Chinesesimp>把当前预案按上面的名字存进我的存档（存在本机，换任务也能用）</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibTagAuto">
+            <Original>[自动]</Original>
+            <English>[Auto]</English>
+            <Chinesesimp>[自动]</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibTagMine">
+            <Original>[我的]</Original>
+            <English>[Mine]</English>
+            <Chinesesimp>[我的]</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_LibTagMission">
+            <Original>[任务]</Original>
+            <English>[Mission]</English>
+            <Chinesesimp>[任务]</Chinesesimp>
+        </Key>
         <Key ID="STR_BRF_LockText">
             <Original>&lt;t align='center' size='1.2'&gt;%1 正在主持简报&lt;/t&gt;&lt;br/&gt;&lt;t align='center' color='#99ffffff'&gt;同一时间只能有一个主持人。接管后由你继续画、继续讲；只看则打开观看界面。&lt;/t&gt;</Original>
             <English>&lt;t align='center' size='1.2'&gt;%1 is hosting the briefing&lt;/t&gt;&lt;br/&gt;&lt;t align='center' color='#99ffffff'&gt;Only one host at a time. Take over to keep drawing yourself, or just watch.&lt;/t&gt;</English>
@@ -545,6 +665,71 @@
             <Original>已把当前视角推给所有人</Original>
             <English>Pushed your view to everyone</English>
             <Chinesesimp>已把当前视角推给所有人</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibBroken">
+            <Original>预案「%1」读不出来，可能是新版本存的</Original>
+            <English>Can't read plan &quot;%1&quot;, it may have been saved by a newer version</English>
+            <Chinesesimp>预案「%1」读不出来，可能是新版本存的</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibDeleteConfirm">
+            <Original>3 秒内再点一次删除「%1」</Original>
+            <English>Click again within 3 s to delete &quot;%1&quot;</English>
+            <Chinesesimp>3 秒内再点一次删除「%1」</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibDeleted">
+            <Original>已删除「%1」</Original>
+            <English>Deleted &quot;%1&quot;</English>
+            <Chinesesimp>已删除「%1」</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibHint">
+            <Original>有可以载入的预案（任务自带 %1 个）：按 P 打开预案库</Original>
+            <English>Plans are available to load (%1 from the mission): press P to open the plan library</English>
+            <Chinesesimp>有可以载入的预案（任务自带 %1 个）：按 P 打开预案库</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibLoaded">
+            <Original>已载入「%1」，共 %2 步</Original>
+            <English>Loaded &quot;%1&quot; with %2 steps</English>
+            <Chinesesimp>已载入「%1」，共 %2 步</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibMissionReadOnly">
+            <Original>任务自带的预案只能在 Eden 里改</Original>
+            <English>Plans that come with the mission can only be changed in Eden</English>
+            <Chinesesimp>任务自带的预案只能在 Eden 里改</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibNoName">
+            <Original>先在输入框里填一个名字</Original>
+            <English>Type a name first</English>
+            <Chinesesimp>先在输入框里填一个名字</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibNothing">
+            <Original>预案还是空的，没东西可存</Original>
+            <English>The plan is empty, nothing to save</English>
+            <Chinesesimp>预案还是空的，没东西可存</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibOverwrite">
+            <Original>已经有「%1」了，3 秒内再保存一次覆盖</Original>
+            <English>&quot;%1&quot; already exists, save again within 3 s to overwrite</English>
+            <Chinesesimp>已经有「%1」了，3 秒内再保存一次覆盖</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibPick">
+            <Original>先在列表里选一个预案</Original>
+            <English>Select a plan in the list first</English>
+            <Chinesesimp>先在列表里选一个预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibPlaying">
+            <Original>预案正在播放：先按 Home 全部撤回再换</Original>
+            <English>The plan is playing: press Home to take it all back first</English>
+            <Chinesesimp>预案正在播放：先按 Home 全部撤回再换</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibReplace">
+            <Original>3 秒内再载入一次，用「%1」替换当前预案</Original>
+            <English>Load again within 3 s to replace the current plan with &quot;%1&quot;</English>
+            <Chinesesimp>3 秒内再载入一次，用「%1」替换当前预案</Chinesesimp>
+        </Key>
+        <Key ID="STR_BRF_MsgLibSaved">
+            <Original>已保存「%1」</Original>
+            <English>Saved &quot;%1&quot;</English>
+            <Chinesesimp>已保存「%1」</Chinesesimp>
         </Key>
         <Key ID="STR_BRF_MsgNotRunning">
             <Original>简报还没开始（或不是你在主持）</Original>

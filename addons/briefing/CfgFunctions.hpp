@@ -48,8 +48,11 @@ class CfgFunctions {
             class viewerUpdate {};
             class viewerIntro {};
             class viewerOutro {};
-            // 预案
+            // 预案、存档、Eden 场景属性
             class plan {};
+            class planStore {};
+            class planLibrary {};
+            class edenPlans {};
             // 测试
             class demo {};
             // 渲染（主持端和观看端共用）

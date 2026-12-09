@@ -6,7 +6,7 @@
  * 0: 操作 <STRING>
  *    "tool" 1-6 / "color" ±1 / "iconKind" / "arrow" / "focus" / "undo" / "clear"
  *    "session" / "rebuild" / "access"（权限面板开关）/ "accessCycle" UID / "close" / "takeover" / "watch"
- *    "plan"（编排模式开关）/ "follow"（指挥官：跟随 / 自由）
+ *    "plan"（编排模式开关）/ "libSave" / "libLoad" / "libDelete"（预案库）/ "follow"（指挥官：跟随 / 自由）
  * 1: 参数 <NUMBER>（tool：工具序号；color：方向）/ <STRING>（accessCycle：玩家 UID）
  */
 
@@ -59,6 +59,9 @@ switch (_action) do {
     case "plan": {
         ["toggleEdit"] call BRF_fnc_plan;
     };
+    case "libSave": {["save"] call BRF_fnc_planLibrary};
+    case "libLoad": {["load"] call BRF_fnc_planLibrary};
+    case "libDelete": {["delete"] call BRF_fnc_planLibrary};
     case "session": {
         if (call BRF_fnc_isHost) then {
             ["session", false, name player, clientOwner] call BRF_fnc_send;

@@ -213,12 +213,13 @@ if (isNil "BRF_view" || {!(BRF_view isEqualType [])} || {count BRF_view < 3}) th
 
 // ---- 入口 1：CBA 快捷键（默认 Ctrl+B）----
 // Zeus：在 Zeus 界面里打开主持界面；其他玩家：简报进行中时重新打开观看界面。
+// 单人（包括 Eden 预览）没有 Zeus 界面，直接打开主持界面。
 [
     "AC Briefing",
     "BRF_open",
     [localize "STR_BRF_Keybind", localize "STR_BRF_KeybindTooltip"],
     {
-        if ((call BRF_fnc_canPresent) && {!isNull findDisplay 312 || {call BRF_fnc_isHost}}) exitWith {
+        if ((call BRF_fnc_canPresent) && {!isMultiplayer || {!isNull findDisplay 312} || {call BRF_fnc_isHost}}) exitWith {
             [] call BRF_fnc_openPresenter;
             true
         };

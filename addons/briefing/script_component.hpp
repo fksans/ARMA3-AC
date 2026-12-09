@@ -32,6 +32,9 @@
 #define MAX_ELEMENTS 120
 #define MAX_LINE_POINTS 200
 
+// 预案存档格式的版本号（见 BRF_fnc_planStore），以后改格式时加 1 并在解包时兼容旧版
+#define PLAN_FORMAT 1
+
 // 网络节流（秒）
 #define VIEW_INTERVAL 0.2
 #define PTR_INTERVAL 0.1

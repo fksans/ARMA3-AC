@@ -378,6 +378,8 @@ class BRF_Presenter {
         };
         class IconList: ctrlListbox {
             idc = IDC_BRF_P_ICON_LIST;
+            // ctrlListbox 带 ST_MULTI 样式但没定义 lineSpacing（Eden 属性里实测会报 No entry），权限面板、预案库都继承这里
+            lineSpacing = 1;
             sizeEx = QUOTE(TXT_SIZE_SMALL);
             rowHeight = QUOTE(0.034 * safezoneH);
             x = QUOTE(safezoneX + 0.006 * safezoneW);
@@ -401,6 +403,52 @@ class BRF_Presenter {
             x = QUOTE(safezoneX + safezoneW - 0.226 * safezoneW);
             w = QUOTE(0.22 * safezoneW);
             h = QUOTE(0.5 * safezoneH);
+        };
+
+        // ---- 预案库：编排模式时显示在右侧（BRF_fnc_planLibrary） ----
+        class LibTitle: IconTitle {
+            idc = IDC_BRF_P_LIB_TITLE;
+            text = "$STR_BRF_LibPanel";
+            x = QUOTE(PANEL_R_X);
+            w = QUOTE(PANEL_R_W);
+        };
+        class LibList: IconList {
+            idc = IDC_BRF_P_LIB_LIST;
+            tooltip = "$STR_BRF_LibListTooltip";
+            x = QUOTE(PANEL_R_X);
+            w = QUOTE(PANEL_R_W);
+            h = QUOTE(LIB_LIST_H);
+        };
+        class LibName: ctrlEdit {
+            idc = IDC_BRF_P_LIB_NAME;
+            tooltip = "$STR_BRF_LibNameTooltip";
+            maxChars = 40;
+            sizeEx = QUOTE(TXT_SIZE_SMALL);
+            x = QUOTE(PANEL_R_X);
+            y = QUOTE(LIB_ROW_Y(0));
+            w = QUOTE(PANEL_R_W);
+            h = QUOTE(BTN_H);
+            colorBackground[] = {0, 0.03, 0.04, 0.9};
+        };
+        class LibSave: BRF_RscButton {
+            idc = IDC_BRF_P_LIB_SAVE;
+            text = "$STR_BRF_LibSave";
+            tooltip = "$STR_BRF_LibSaveTooltip";
+            x = QUOTE(PANEL_R_X);
+            y = QUOTE(LIB_ROW_Y(1));
+            w = QUOTE((PANEL_R_W - 0.008 * safezoneW) / 3);
+        };
+        class LibLoad: LibSave {
+            idc = IDC_BRF_P_LIB_LOAD;
+            text = "$STR_BRF_LibLoad";
+            tooltip = "$STR_BRF_LibLoadTooltip";
+            x = QUOTE(PANEL_R_X + (PANEL_R_W + 0.004 * safezoneW) / 3);
+        };
+        class LibDelete: LibSave {
+            idc = IDC_BRF_P_LIB_DELETE;
+            text = "$STR_BRF_LibDelete";
+            tooltip = "$STR_BRF_LibDeleteTooltip";
+            x = QUOTE(PANEL_R_X + (PANEL_R_W + 0.004 * safezoneW) * 2 / 3);
         };
 
         // ---- 目标点标签输入框（放点时出现在鼠标旁边） ----

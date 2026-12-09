@@ -77,6 +77,7 @@ switch (_action) do {
             // 去掉空的步（带动作的步保留）
             BRF_plan = BRF_plan select {((_x select 0) isNotEqualTo [] || {(_x param [3, []]) isNotEqualTo []})};
             BRF_planEditStep = (BRF_planEditStep min (count BRF_plan - 1)) max 0;
+            ["autosave"] call BRF_fnc_planStore;
             [format [localize "STR_BRF_MsgPlanEditOff", count BRF_plan], [0.55, 1, 0.9, 1]] call _fnc_msg;
         };
     };
