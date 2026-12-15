@@ -806,6 +806,11 @@
             <English>No plan yet, press P to start editing</English>
             <Chinesesimp>还没有预案，按 P 开始编排</Chinesesimp>
         </Key>
+        <Key ID="STR_BRF_MsgPlanPlayedLocked">
+            <Original>已经播放过的步不能再改：先按 Home 全部撤回再编排</Original>
+            <English>Played steps cannot be changed: press Home to retract everything first</English>
+            <Chinesesimp>已经播放过的步不能再改：先按 Home 全部撤回再编排</Chinesesimp>
+        </Key>
         <Key ID="STR_BRF_MsgPlanStep">
             <Original>预案第 %1 / %2 步</Original>
             <English>Plan step %1 / %2</English>

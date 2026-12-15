@@ -45,6 +45,7 @@ switch (_action) do {
         if (_root isEqualTypeArray [0, []] && {(_root select 0) == PLAN_FORMAT}) then {
             private _maxSeq = 0;
             private _steps = [];
+            private _seen = createHashMap;
             {
                 if (_x isEqualType []) then {
                     _x params [["_records", [], [[]]], ["_view", [], [[]]], ["_useView", true, [true]], ["_actions", [], [[]]]];
@@ -62,7 +63,9 @@ switch (_action) do {
                             };
                         };
                     } forEach _records;
-                    _actions = _actions select {_x isEqualTypeArray ["", ""] && {(_x select 0) in ["destroy", "remove"]}};
+                    // 只保留指向更早步骤里确实存在的元素的动作；旧存档里的孤立动作直接丢掉
+                    _actions = _actions select {_x isEqualTypeArray ["", ""] && {(_x select 0) in ["destroy", "remove"]} && {(_x select 1) in _seen}};
+                    {_seen set [_x select E_ID, true]} forEach _out;
                     _steps pushBack [_out, _view, _useView, _actions];
                 };
             } forEach (_root select 1);

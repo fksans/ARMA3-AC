@@ -51,15 +51,28 @@ private _fnc_newStep = {
     [[], call _fnc_currentView, true, []]
 };
 private _fnc_confirm = {
-    // 3 秒内按两次才执行
-    params ["_key", "_text"];
-    if (_now - (missionNamespace getVariable [_key, -10]) > 3) exitWith {
-        missionNamespace setVariable [_key, _now];
+    // 3 秒内对同一个对象按两次才执行；对象（例如步号 + 步骤内容）变了就要重新确认
+    params ["_key", "_text", ["_target", ""]];
+    private _armed = missionNamespace getVariable [_key, [-10, ""]];
+    if (_now - (_armed select 0) > 3 || {(_armed select 1) != _target}) exitWith {
+        missionNamespace setVariable [_key, [_now, _target]];
         [_text, [1, 0.5, 0.4, 1]] call _fnc_msg;
         false
     };
-    missionNamespace setVariable [_key, -10];
+    missionNamespace setVariable [_key, [-10, ""]];
     true
+};
+private _fnc_pruneActions = {
+    // 去掉指向不存在的（或不在更早步骤里的）元素的动作：删元素 / 删步骤 / 读旧存档后都可能留下这种孤立动作
+    private _seen = createHashMap;
+    {
+        _x params ["_records", "", "", ["_actions", []]];
+        if (_actions isNotEqualTo []) then {
+            private _kept = _actions select {(_x select 1) in _seen};
+            if (_kept isNotEqualTo _actions) then {_x set [3, _kept]};
+        };
+        {_seen set [_x select E_ID, true]} forEach _records;
+    } forEach BRF_plan;
 };
 
 switch (_action) do {
@@ -74,16 +87,31 @@ switch (_action) do {
             BRF_planEditStep = (BRF_planEditStep max 0) min (count BRF_plan - 1);
             [localize "STR_BRF_MsgPlanEditOn", [1, 0.75, 0.3, 1]] call _fnc_msg;
         } else {
-            // 去掉空的步（带动作的步保留）
-            BRF_plan = BRF_plan select {((_x select 0) isNotEqualTo [] || {(_x param [3, []]) isNotEqualTo []})};
+            // 先清掉指向已删元素的无效动作，再看哪些步是空的（带有效动作的步保留）
+            call _fnc_pruneActions;
+            // 已经播放过的步要留着占住下标（包括被跳过的空步），否则 BRF_planPlayed 和 BRF_plan 对不上，下一次播放会跳步
+            private _played = if (isNil "BRF_planPlayed") then {0} else {count BRF_planPlayed};
+            private _kept = [];
+            {
+                if (_forEachIndex < _played || {((_x select 0) isNotEqualTo [] || {(_x param [3, []]) isNotEqualTo []})}) then {
+                    _kept pushBack _x;
+                };
+            } forEach BRF_plan;
+            BRF_plan = _kept;
             BRF_planEditStep = (BRF_planEditStep min (count BRF_plan - 1)) max 0;
             ["autosave"] call BRF_fnc_planStore;
             [format [localize "STR_BRF_MsgPlanEditOff", count BRF_plan], [0.55, 1, 0.9, 1]] call _fnc_msg;
         };
     };
     case "newStep": {
-        BRF_planEditStep = BRF_planEditStep + 1;
-        BRF_plan insert [BRF_planEditStep, [call _fnc_newStep]];
+        private _insertAt = BRF_planEditStep + 1;
+        // 插到已播放的步前面会把那些步往后挤，BRF_planPlayed 的下标就错了
+        private _played = if (isNil "BRF_planPlayed") then {0} else {count BRF_planPlayed};
+        if (_insertAt < _played) exitWith {
+            [localize "STR_BRF_MsgPlanPlayedLocked", [1, 0.5, 0.4, 1]] call _fnc_msg;
+        };
+        BRF_planEditStep = _insertAt;
+        BRF_plan insert [_insertAt, [call _fnc_newStep]];
     };
     case "prevStep";
     case "nextStep": {
@@ -107,9 +135,17 @@ switch (_action) do {
         };
     };
     case "deleteStep": {
+        // 已播放过的步删掉会让 BRF_planPlayed 和 BRF_plan 的下标错位；先按 Home 全部撤回再删
+        private _played = if (isNil "BRF_planPlayed") then {0} else {count BRF_planPlayed};
+        if (BRF_planEditStep < _played) exitWith {
+            [localize "STR_BRF_MsgPlanPlayedLocked", [1, 0.5, 0.4, 1]] call _fnc_msg;
+        };
         private _step = BRF_plan select BRF_planEditStep;
-        if (((_step select 0) isNotEqualTo [] || {(_step param [3, []]) isNotEqualTo []}) && {!(["BRF_planDeleteArmed", localize "STR_BRF_MsgPlanDeleteConfirm"] call _fnc_confirm)}) exitWith {};
+        // 确认要绑在具体的步上：按了 Del 再切到别的步，不能在别的步上直接删掉
+        private _target = str [BRF_planEditStep, _step select 0, _step param [3, []]];
+        if (((_step select 0) isNotEqualTo [] || {(_step param [3, []]) isNotEqualTo []}) && {!(["BRF_planDeleteArmed", localize "STR_BRF_MsgPlanDeleteConfirm", _target] call _fnc_confirm)}) exitWith {};
         BRF_plan deleteAt BRF_planEditStep;
+        call _fnc_pruneActions;
         if (BRF_plan isEqualTo []) then {
             BRF_plan pushBack (call _fnc_newStep);
         };
@@ -136,11 +172,13 @@ switch (_action) do {
             [localize "STR_BRF_MsgNothingToUndo"] call _fnc_msg;
         };
         _records deleteAt (count _records - 1);
+        call _fnc_pruneActions;
     };
     case "erase": {
         private _records = (BRF_plan select BRF_planEditStep) select 0;
         private _index = _records findIf {(_x select E_ID) == _arg1};
         if (_index != -1) then {_records deleteAt _index};
+        call _fnc_pruneActions;
         BRF_hoverId = "";
     };
     case "toggleAction": {
